@@ -1,6 +1,6 @@
 # Run `just` to list recipes. Docs: docs/DEVELOPMENT.md, docs/TROUBLESHOOTING.md.
 
-set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
+set shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 proj := "UnityExtension/UnityExtension.csproj"
 
