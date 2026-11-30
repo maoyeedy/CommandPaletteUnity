@@ -114,4 +114,17 @@ foreach ($repo in $repos) {
         Where-Object { $_.Extension -in '.sln', '.slnx', '.slnf' })
     $solutions | Remove-Item -Force
     "pruned   $($repo.Name): $($solutions.Count) solution file(s)"
+
+    # Build output left by anyone building inside the checkout: ignored, so git reports it as
+    # stale by definition, and it carries project.assets.json plus generated .editorconfigs
+    # naming projects this checkout does not materialize. Enumerated by status and deleted by
+    # clean so a tracked path can never be caught; clean takes no cross-directory wildcards.
+    $stale = @(git -C $dir status --porcelain --ignored=matching --untracked-files=all |
+        Where-Object { $_ -match '^!! .*[\\/](obj|bin)/$' } |
+        ForEach-Object { $_.Substring(3).TrimEnd('/') })
+    if ($stale.Count) {
+        git -C $dir clean -xdfq -- @stale
+        Assert-Git "clean $($repo.Name)"
+    }
+    "cleaned  $($repo.Name): $($stale.Count) build output dir(s)"
 }

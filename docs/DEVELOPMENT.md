@@ -54,7 +54,9 @@ under the checkout: code-intelligence tools (csharp-ls, IDEs) load the first sol
 under the workspace, and PowerToys' solutions reference projects the sparse checkout never
 materializes, so they would win over `UnityExtension.slnx` and answer nothing. Expect
 `git -C vendor/PowerToys status` to show those deletions; `just vendor` restores them before
-touching the ref and prunes them again. To diff the template against unreleased `main` when bumping
+touching the ref and prunes them again. It also clears ignored build output (`obj/`, `bin/`) that
+anyone building inside that checkout leaves behind, since it carries stale `project.assets.json`
+and generated `.editorconfig` files. To diff the template against unreleased `main` when bumping
 `Microsoft.CommandPalette.Extensions`, fetch `main` ad hoc inside `vendor/PowerToys/`.
 The CmdPal gallery fork (`maoyeedy/CmdPal-Extensions`) is not cloned locally; clone it on demand
 only when gallery metadata changes (see [PUBLISHING.md](PUBLISHING.md#cmdpal-gallery)).
