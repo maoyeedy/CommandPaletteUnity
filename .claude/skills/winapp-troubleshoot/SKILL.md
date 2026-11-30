@@ -14,8 +14,8 @@ Use this skill when:
 
 ## Common errors & solutions
 
-For slow WinUI layout or scrolling, use the upstream performance skill (`microsoft/winappcli`, not
-vendored in this repo). ETW performance capture is separate from debugger output and crash analysis.
+For slow WinUI layout or scrolling, use the `winapp-performance` skill.
+ETW performance capture is separate from debugger output and crash analysis.
 
 | Error | Cause | Solution |
 |-------|-------|----------|
@@ -33,7 +33,7 @@ vendored in this repo). ETW performance capture is separate from debugger output
 | Two worktrees of the same app keep replacing each other's registration | Both copies share one package identity | Run each with `winapp run . --unique-identity` (supported packaged apps) so each gets its own identity and app data |
 | `run` / `create-debug-identity` registration error `0x80073CFB` | Package already registered with a conflicting identity | Run `winapp unregister` with your app's input, then retry. Use `--force` only if you are sure the same-named package registered elsewhere is yours |
 | App's Start menu entry launches nothing, silently | Package still registered after its files were deleted | Run `winapp unregister --prune` to remove every dev registration whose files are gone |
-| `run` reports access denied or a file in use during a rebuild | Permissions or a file held open; access denied alone does not identify a lock owner | Check the reported paths and permissions. Close the running app and retry. Nothing is stopped automatically. |
+| `run` reports access denied or a file in use during a rebuild | Permissions or a file held open; access denied alone does not identify a lock owner | Check the reported paths and permissions. `winapp run` closes a copy of the app running from the same layout before replacing its files; close any other process holding the file and retry. |
 | "winapp can't write the API index" / "can't install the Microsoft Store Developer CLI" | `%USERPROFILE%\.winapp` isn't writable (for example, an agent sandbox) | Set `WINAPP_CLI_CACHE_DIRECTORY` to a writable folder, such as one inside the project, and retry. Other commands keep working without it |
 
 For `--unique-identity` errors about unsupported extensions or resources, see
@@ -137,10 +137,6 @@ For full details, see the [Debugging Guide](https://github.com/microsoft/WinAppC
 - File an issue: https://github.com/microsoft/WinAppCli/issues
 
 ## Related skills
-
-Only `winapp-package`, `winapp-troubleshoot` and `winapp-ui-automation` are vendored here; the rest
-ship with `microsoft/winappcli` and are not installed in this repo.
-
 - **Setup & init**: `winapp-setup` — adding Windows support to a project
 - **Manifest**: `winapp-manifest` — creating and editing `Package.appxmanifest`
 - **Signing**: `winapp-signing` — certificate generation and management

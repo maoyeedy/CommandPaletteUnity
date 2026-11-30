@@ -21,8 +21,8 @@ consent. An AutomationId works as a selector in both tools; generated slugs do
 not transfer to DevTools. Continue using `winapp ui`
 for cross-framework actions, screenshots, waits and accessibility.
 
-To measure WinUI work while driving a scenario, use the upstream performance skill
-(`microsoft/winappcli`, not vendored here) to bracket UI actions with capture markers.
+To measure WinUI work while driving a scenario, use the
+`winapp-performance` skill to bracket UI actions with capture markers.
 
 - For UIA mode (any app): No setup needed — works with any running Windows app
 - For input-injecting verbs (`click`, `hover`, `drag`, `touch`, `pen`, `scroll --wheel`/`--wheel-horizontal`, `send-keys --via send-input`): an **unlocked, interactive desktop** with the target window foregroundable. On a locked/secure desktop they fail fast with `no_interactive_desktop`. The UIA-pattern verbs (`inspect`, `search`, `get-*`, `wait-for`, `set-value`, `invoke`, `scroll --direction/--to`) are headless/locked-session friendly — prefer them in CI.
@@ -61,9 +61,13 @@ Rules that matter when driving this from an agent:
   survived.
 - **Prefer one tight script over many round trips** for a known sequence: `winapp ui invoke View -w
   $hwnd; winapp ui search "Status bar" -w $hwnd; winapp ui click "Status bar" -w $hwnd; winapp ui yield`.
-- **`record` shares the turn with its own workflow**, so same-workflow clicks and typing are captured
-  while it runs — but only if both commands carry the same id. A `record` with no id blocks everyone
-  else for its whole duration.
+- **A `record` with no id lets anyone act while it runs.** It gives up the desktop after its first
+  frame (window or `--capture-screen`), so your clicks and typing are captured — and so is any other
+  workflow's activity. It prints a notice saying so (`desktopNotice` under `--json`). To keep the
+  desktop to yourself, set one `WINAPP_UI_WORKFLOW_ID` on the recording **and** every command it
+  should capture, **before** you start the recording: you usually run it in the background and will
+  not see its output in time. A recording with an id shares only with that id; other workflows wait.
+  On a PrintWindow-fallback host the recording holds the desktop for its whole length either way.
 - **Ordering is owner affinity, then FIFO.** An active workflow may keep issuing commands ahead of
   others already waiting; once it yields or its grace expires, waiters are served in arrival order.
 - **Waiting is indefinite and cancellable.** After one second a notice on stderr says what holds the
@@ -217,7 +221,7 @@ winapp ui screenshot -w <hwnd> --capture-screen --output with-popups.png
 winapp ui screenshot -a myapp --focus --output focused.png
 ```
 
-Default capture includes owned windows even with an explicit main HWND; it produces one labeled composite, not separate image files. An element selector for an item in an open menu, flyout, tooltip, or teaching tip crops from that item's popup window, so you don't need `--capture-screen` for it. For scope and on-screen overlay placement, see [Screenshot](https://github.com/microsoft/WinAppCli/blob/main/docs/ui-automation.md#screenshot). With `--on sandbox`, the reported screenshot path is the delivered host destination. In an app with WinUI DevTools attached, screenshots leave out its toolbar, markers, comment panel and inspector window.
+Default capture includes owned windows even with an explicit main HWND; it produces one labeled composite, not separate image files. An element selector for an item in an open menu, flyout, tooltip, or teaching tip crops from that item's popup window, so you don't need `--capture-screen` for it. For scope, black-image warnings, and on-screen overlay placement, see [Screenshot](https://github.com/microsoft/WinAppCli/blob/main/docs/ui-automation.md#screenshot). With `--on sandbox`, the reported screenshot path is the delivered host destination. In an app with WinUI DevTools attached, screenshots leave out its toolbar, markers, comment panel and inspector window.
 
 ### Record video (H.264 MP4)
 Record a window or element region to MP4. Prefer a positive `--duration-sec N` for
@@ -233,15 +237,20 @@ winapp ui record -a myapp --frames --duration-sec 10 --fps 10 --output evidence.
 # Include overlays/popups (captures from screen DC; may include occluding windows)
 winapp ui record -a myapp --capture-screen --duration-sec 5 --output with-popups.mp4
 
+# Show the mouse pointer and click rings (for demos of click-driven flows)
+winapp ui record -a myapp --cursor --duration-sec 10 --output demo.mp4
+
 # Programmatic stop: pipe a newline to stop and finalize the MP4 (for agent/script callers)
 "" | winapp ui record -a myapp --json --output capture.mp4
 ```
 - Default `--duration-sec 0` records until Ctrl+C, a newline, or EOF on redirected stdin.
 - `--frames` writes `<output-name>.frames` with a manifest, NDJSON index, and changed JPEGs. It supports 1-30 fps and `--max-edge` 64-4096 (default 1280), with a 1 GiB cap. Use `elapsedMs` to bound transitions.
+- `--cursor` draws the pointer and a ring at each click; add `--no-click-highlight` to keep the pointer without rings. With `--frames`, each `frames.ndjson` line gains `cursor` (`x`, `y`, `visible`, `inFrame`) and `clicks` (`button`, `kind`, `elapsedMs`, `x`, `y`) in image pixels.
 - Existing recording outputs are rejected by default. Use a fresh path, or explicitly
   request `--overwrite` to replace them after the new take finishes. Previous frame
   directories are archived, not deleted. On partial failure, keep the reported evidence
   and follow `recoveryHint`.
+- Default recording draws open menus, flyouts and tooltips over the window in place; no flag is needed. They're clipped to the window's bounds, and popups from other processes need `--capture-screen` (see [Menus and flyouts in recordings](https://github.com/microsoft/WinAppCli/blob/main/docs/ui-automation.md#menus-and-flyouts-in-recordings)).
 - `--capture-screen` captures from the screen DC so overlays and popups are included; the window is brought to the foreground first. When WGC is unavailable and `--capture-screen` is not passed, the CLI returns an error — re-run with `--capture-screen` to consent to screen-DC capture. Because the screen DC captures whatever is genuinely in front, the target's foreground is **verified immediately before capture**; if activation was refused the command fails with `foreground_not_target` and writes nothing rather than returning an image of the wrong window.
 - Providing a selector that doesn't match any element fails immediately with `element_not_found` (rather than silently recording the whole window).
 - A selector for an item in an open menu, flyout, tooltip, or teaching tip records from that item's popup window, not the window behind it.
@@ -318,33 +327,8 @@ winapp ui drag itm-card-9f8e itm-trash-0001 -a myapp --right
 ```
 - A selector drags from/to the element's center; `x,y` are screen coordinates in the same space `ui inspect`/`search` report. Element endpoints are re-resolved just before the drag and fail with `target_moved` if still animating; on a locked/secure desktop the drag fails with `no_interactive_desktop`.
 
-### Touch gestures (tap, swipe, pinch, stretch, long-press)
-Inject synthetic touch. The contact anchor is an element selector (its center) or an explicit `--at x,y` screen coordinate. Prefers the modern synthetic-pointer device and falls back to the legacy touch-injection API.
-```powershell
-# Tap an element center; or tap explicit screen coordinates
-winapp ui touch btn-ok-1a2b -a myapp
-winapp ui touch -a myapp --at 320,240
-
-# Long-press, swipe, and two-finger pinch/stretch (zoom)
-winapp ui touch tile-photo-7b3c -a myapp --gesture long-press --hold-ms 600
-winapp ui touch -a myapp --at 100,300 --gesture swipe --to-point 400,300
-winapp ui touch img-map-9f8e -a myapp --gesture pinch --distance 200
-winapp ui touch img-map-9f8e -a myapp --gesture stretch --distance 200 --angle 90
-```
-- Gestures: `tap` (default), `double-tap`, `long-press`, `swipe`, `pinch`, `stretch`. `--fingers` 1–10 (pinch/stretch always 2). `--angle` 0–359 sets the pinch/stretch finger axis (0 horizontal, 90 vertical). Refuses without a non-zero foregrounded target (`no_target`/`foreground_not_target`/`no_interactive_desktop`); every coordinate is checked against the target window, and a point outside it produces a non-fatal warning (`warnings[]` in `--json`) while injection still proceeds — consistent with the mouse verbs. If injected touch is unsupported on the device, the command surfaces the real Win32 error rather than a false success. In a Remote Desktop/VM session delivery isn't guaranteed even on exit 0 — the command appends a delivery-uncertainty warning (`warnings[]` in `--json`); verify the effect with a screenshot.
-
-### Pen / stylus (taps and ink strokes)
-Inject synthetic pen input (Windows 10 1809+). Target an element center, an explicit `--at`, or a full `--path` ink stroke, with pressure/tilt/eraser control.
-```powershell
-# Pen tap at element center; firm tap at explicit coords
-winapp ui pen canvas-1a2b -a myapp
-winapp ui pen -a myapp --at 320,240 --pressure 0.8
-
-# Draw an ink stroke, or erase along one
-winapp ui pen -a myapp --path "100,100 150,120 210,140 260,120"
-winapp ui pen -a myapp --path "100,100 260,100" --eraser
-```
-- `--pressure` 0.0–1.0, `--tilt-x`/`--tilt-y` ±90°, `--eraser` for the eraser end. Same injection safety as `touch`: requires a non-zero foregrounded target window and checks every ink point (out-of-window → non-fatal `warnings[]` advisory, injection still proceeds). Pen routing is especially unreliable over Remote Desktop — exit 0 can mean the call succeeded but no pen reached the app; the command appends a delivery-uncertainty warning (`warnings[]` in `--json`). Validate pen flows on a local interactive desktop.
+### Touch and pen input
+Use `winapp ui touch` for taps, long-press, swipes, and pinch/stretch, and `winapp ui pen` for pen taps and ink strokes. Both need a foregrounded target window on an unlocked, interactive desktop. Over Remote Desktop, exit 0 doesn't guarantee the input arrived; verify with a screenshot. See [touch and pen input](references/touch-and-pen.md) for examples and options.
 
 ### Read element state
 ```powershell
@@ -468,18 +452,8 @@ Note: The filename input in standard file dialogs typically has AutomationId `11
 
 ## JSON output envelopes
 
-The `--json` envelope for `ui inspect`, `ui get-focused`, `ui search`, and `ui wait-for` was reshaped in v0.3.1. The DPI context and typed `get-property` element are available in v0.6.3+. Highlights:
-
-- `ui inspect --json` now nests elements under `windows[].elements[]` (was a flat `elements[]`).
-- Each inspected window and the `ui status --json` target reports `windowDpi`, `scale`, `dpiAwareness`, and `coordinateSpace: "physical-screen-pixels"`. This is the target window's DPI context. The selected target fails fast on an unreadable DPI instead of defaulting to 96; a secondary window that disappears mid-walk carries `dpiError` and omits the four context fields.
-- Successful `ui get-focused --json` queries emit `{ "hasFocus": false }` or `{ "hasFocus": true, "element": {...} }` (was bare `null`); query failures exit nonzero with the standard JSON error on stderr, not a `hasFocus` result.
-- `ui search --json` returns `{ "matchCount", "hasMore", "matches" }`; `ui wait-for --json` returns `{ "found", "waitedMs", "element"?, "timedOut" }`.
-- `ui get-property --json` preserves `elementId` and its string-valued `properties` map, and adds a typed, scrubbed `element`.
-- Typed elements use `type` (not `controlType`) and numeric `x`, `y`, `width`, and `height` in physical screen pixels. `0,0,0,0` is UIA's empty/no-displayed-UI rectangle; `isOffscreen` remains independent.
-- Search and wait-for elements may include an `invokableAncestor` field (element-shaped).
-- Per-element `id`, `parentSelector`, and `windowHandle` are **removed** — use `selector` as the public handle.
-
-Full schemas with examples: `references/ui-json-envelope.md`.
+Use each element's `selector` as its handle. Elements report `type` (not `controlType`) and `x`, `y`, `width`, and `height` in physical screen pixels.
+For each `--json` shape, with examples and what changed in v0.3.1 and v0.6.3, see [JSON envelopes](references/ui-json-envelope.md).
 
 ## Automating in Windows Sandbox
 
@@ -498,10 +472,6 @@ changes during setup/reconnect, and capture recovery. App screenshots and record
 including default filenames and `--frames` directories, return to the host.
 
 ## Related skills
-
-Only `winapp-package`, `winapp-troubleshoot` and `winapp-ui-automation` are vendored here; the rest
-ship with `microsoft/winappcli` and are not installed in this repo.
-
 - `winapp-sandbox` for running and automating apps in an isolated Windows Sandbox
 - `winapp-setup` for adding Windows SDK to your project
 - `winapp-package` for packaging apps as MSIX

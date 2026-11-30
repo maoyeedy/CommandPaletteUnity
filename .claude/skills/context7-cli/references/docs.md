@@ -4,6 +4,8 @@ Retrieves and queries up-to-date documentation and code examples from Context7 f
 
 If the user already provided a library ID in `/org/project` or `/org/project/version` format, pass it directly to `ctx7 docs`.
 
+To search all libraries with one command and no library ID, use [`ctx7 search`](#search-all-libraries).
+
 ## Step 1: Resolve a Library
 
 Resolves a package/product name to a Context7-compatible library ID and returns matching libraries.
@@ -26,7 +28,7 @@ Each result includes:
 - **Code Snippets** — Number of available code examples
 - **Source Reputation** — Authority indicator (High, Medium, Low, or Unknown)
 - **Benchmark Score** — Quality indicator (100 is the highest score)
-- **Versions** — List of versions if available. Use one of those versions if the user provides a version in their query. The format is `/org/project/version`.
+- **Versions** — Indexed versions, if any. When the user's project or query names a version, pass it with `--tag` (e.g. `--tag 15.4.3`, or `--tag ^15.4.3` as written in package.json), even when it is not listed: Context7 serves the indexed version that covers it.
 
 ### Selection process
 
@@ -43,19 +45,19 @@ Each result includes:
 
 IMPORTANT: Do not call `ctx7 library` more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.
 
-### Version-specific IDs
+### Versions
 
-If the user mentions a specific version, use a version-specific library ID:
+If the user's project or question names a version, pass it with `--tag`:
 
 ```bash
 # General (latest indexed)
 ctx7 docs /vercel/next.js "How to set up app router"
 
 # Version-specific
-ctx7 docs /vercel/next.js/v16.2.9 "How to set up app router"
+ctx7 docs /vercel/next.js "How to set up app router" --tag 16.2.9
 ```
 
-The available versions are listed in the `ctx7 library` output. Use the closest match to what the user specified.
+The available versions are listed in the `ctx7 library` output. Pass the exact version the user specified, even when it is not listed: Context7 serves the indexed version that covers it.
 
 ```bash
 # Output as JSON for scripting
@@ -69,7 +71,7 @@ Retrieves up-to-date documentation and code examples for the resolved library.
 You must call `ctx7 library` first to obtain the exact Context7-compatible library ID required to use this command, UNLESS the user explicitly provides a library ID in the format `/org/project` or `/org/project/version`.
 
 ```bash
-ctx7 docs /facebook/react "How to clean up useEffect with async operations"
+ctx7 docs /reactjs/react.dev "How to clean up useEffect with async operations"
 ctx7 docs /vercel/next.js "How to add an authentication proxy to app router"
 ctx7 docs /prisma/prisma "How to define one-to-many relations with cascade delete"
 ```
@@ -97,11 +99,38 @@ The output contains two types of content: **code snippets** (titled, with langua
 ctx7 docs /websites/twilio "How to send an SMS" --language Ruby
 
 # Output as structured JSON
-ctx7 docs /facebook/react "How to use hooks for state management" --json
+ctx7 docs /reactjs/react.dev "How to use hooks for state management" --json
 
 # Pipe to other tools — output is clean when not in a TTY (no spinners or colors)
-ctx7 docs /facebook/react "How to use hooks for state management" | head -50
+ctx7 docs /reactjs/react.dev "How to use hooks for state management" | head -50
 ctx7 docs /vercel/next.js "How to add a proxy for route protection" | grep -A5 "proxy"
+```
+
+## Search All Libraries
+
+Searches the documentation of all libraries in one step. Context7 picks the libraries, so no library ID is needed.
+
+```bash
+ctx7 search "How to stream an OpenAI response from a Next.js route"
+ctx7 search "How to validate a request body with a schema"
+```
+
+Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query.
+
+If the library, version, or language is known, add them to narrow the results:
+
+```bash
+# Search specific libraries — a name or a library ID, repeat for up to four
+ctx7 search "How to stream a response" --library Next.js --library /openai/openai-node
+
+# Search a specific version
+ctx7 search "How to cache a server function" --library Next.js --library-version 15.4.0
+
+# Prefer results in the language you write in
+ctx7 search "How to send an SMS" --library Twilio --language Ruby
+
+# Output as structured JSON
+ctx7 search "How to use hooks for state management" --library React --json
 ```
 
 ## Authentication
