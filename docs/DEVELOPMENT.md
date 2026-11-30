@@ -56,8 +56,11 @@ materializes, so they would win over `UnityExtension.slnx` and answer nothing. E
 `git -C vendor/PowerToys status` to show those deletions; `just vendor` restores them before
 touching the ref and prunes them again. It also clears ignored build output (`obj/`, `bin/`) that
 anyone building inside that checkout leaves behind, since it carries stale `project.assets.json`
-and generated `.editorconfig` files. To diff the template against unreleased `main` when bumping
-`Microsoft.CommandPalette.Extensions`, fetch `main` ad hoc inside `vendor/PowerToys/`.
+and generated `.editorconfig` files. Never check another ref out inside that clone: it restores the
+pruned files and code intelligence goes back to the wrong solution. To diff the template against
+unreleased `main` when bumping `Microsoft.CommandPalette.Extensions`, read it without checking it
+out -- `git -C vendor/PowerToys fetch --depth 1 origin main`, then
+`git -C vendor/PowerToys show FETCH_HEAD:<path>`.
 The CmdPal gallery fork (`maoyeedy/CmdPal-Extensions`) is not cloned locally; clone it on demand
 only when gallery metadata changes (see [PUBLISHING.md](PUBLISHING.md#cmdpal-gallery)).
 
