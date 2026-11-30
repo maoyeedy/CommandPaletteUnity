@@ -6,7 +6,7 @@ description: >-
 
 # Bump dependencies
 
-Order matters: NuGet first (affects compilation), then tools and hooks, then validate. Never touch `<Version>`, `<AssemblyVersion>`, `<FileVersion>` or the manifest `Identity Version` (that is `release`), nor `rollForward` values in `dotnet-tools.json`.
+Order matters: NuGet first (affects compilation), then tools and hooks, then validate. Never touch `<Version>`, `<AssemblyVersion>`, `<FileVersion>` or the manifest `Identity Version` (that is "Version bump" in `docs/PUBLISHING.md`), nor `rollForward` values in `dotnet-tools.json`.
 
 ## 1. NuGet
 
