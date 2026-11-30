@@ -12,7 +12,7 @@ Set-Location $root
 $allFiles = @($args) -contains '--all-files' -or @($args) -contains '-AllFiles'
 $latin1 = [System.Text.Encoding]::Latin1
 # Vendored skills and rules stay byte-for-byte as installed (hashes in skills-lock.json).
-$vendored = '^\.claude/(skills/(add-dock-band|add-extension-settings|microsoft-code-reference|microsoft-docs|msstore-cli|publish-extension)|rules)/'
+$vendored = '^\.claude/(skills/(add-extension-settings|microsoft-code-reference|microsoft-docs|msstore-cli)|rules)/'
 $failed = $false
 
 function Get-Files {

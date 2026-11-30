@@ -14,8 +14,8 @@ Use this skill when:
 
 ## Common errors & solutions
 
-For slow WinUI layout or scrolling, use the [performance skill](../winapp-performance/SKILL.md).
-ETW performance capture is separate from debugger output and crash analysis.
+For slow WinUI layout or scrolling, use the upstream performance skill (`microsoft/winappcli`, not
+vendored in this repo). ETW performance capture is separate from debugger output and crash analysis.
 
 | Error | Cause | Solution |
 |-------|-------|----------|
@@ -137,6 +137,10 @@ For full details, see the [Debugging Guide](https://github.com/microsoft/WinAppC
 - File an issue: https://github.com/microsoft/WinAppCli/issues
 
 ## Related skills
+
+Only `winapp-package`, `winapp-troubleshoot` and `winapp-ui-automation` are vendored here; the rest
+ship with `microsoft/winappcli` and are not installed in this repo.
+
 - **Setup & init**: `winapp-setup` — adding Windows support to a project
 - **Manifest**: `winapp-manifest` — creating and editing `Package.appxmanifest`
 - **Signing**: `winapp-signing` — certificate generation and management

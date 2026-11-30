@@ -224,6 +224,10 @@ winapp embed-identity ./bin/Release/MyApp.exe
 The `.msix` contains only the manifest — binaries and assets are resolved from the external content location at runtime via `Add-AppxPackage -ExternalLocation`. If you pack a folder whose manifest declares `AllowExternalContent`, `winapp pack` warns about any assets/binaries found. See the [Sparse Packaging Guide](https://github.com/microsoft/WinAppCli/blob/main/docs/guides/sparse.md).
 
 ## Related skills
+
+Only `winapp-package`, `winapp-troubleshoot` and `winapp-ui-automation` are vendored here; the rest
+ship with `microsoft/winappcli` and are not installed in this repo.
+
 - Need a manifest first? See `winapp-manifest` to generate `Package.appxmanifest`
 - Need a certificate? See `winapp-signing` for certificate generation and management
 - Having issues? See `winapp-troubleshoot` for a command selection flowchart and error solutions

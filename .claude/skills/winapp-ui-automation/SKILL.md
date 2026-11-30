@@ -21,8 +21,8 @@ consent. An AutomationId works as a selector in both tools; generated slugs do
 not transfer to DevTools. Continue using `winapp ui`
 for cross-framework actions, screenshots, waits and accessibility.
 
-To measure WinUI work while driving a scenario, use the
-[performance skill](../winapp-performance/SKILL.md) to bracket UI actions with capture markers.
+To measure WinUI work while driving a scenario, use the upstream performance skill
+(`microsoft/winappcli`, not vendored here) to bracket UI actions with capture markers.
 
 - For UIA mode (any app): No setup needed — works with any running Windows app
 - For input-injecting verbs (`click`, `hover`, `drag`, `touch`, `pen`, `scroll --wheel`/`--wheel-horizontal`, `send-keys --via send-input`): an **unlocked, interactive desktop** with the target window foregroundable. On a locked/secure desktop they fail fast with `no_interactive_desktop`. The UIA-pattern verbs (`inspect`, `search`, `get-*`, `wait-for`, `set-value`, `invoke`, `scroll --direction/--to`) are headless/locked-session friendly — prefer them in CI.
@@ -498,6 +498,10 @@ changes during setup/reconnect, and capture recovery. App screenshots and record
 including default filenames and `--frames` directories, return to the host.
 
 ## Related skills
+
+Only `winapp-package`, `winapp-troubleshoot` and `winapp-ui-automation` are vendored here; the rest
+ship with `microsoft/winappcli` and are not installed in this repo.
+
 - `winapp-sandbox` for running and automating apps in an isolated Windows Sandbox
 - `winapp-setup` for adding Windows SDK to your project
 - `winapp-package` for packaging apps as MSIX

@@ -1,25 +1,12 @@
 {
   "version": 1,
   "skills": {
-    "add-dock-band": {
-      "source": "microsoft/PowerToys",
-      "ref": "main",
-      "sourceType": "github",
-      "skillPath": "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md",
-      "computedHash": "59a9bdc6652617477fb2cf95858533e7331ef547e6a3c6a3b113926cc668a348"
-    },
     "add-extension-settings": {
       "source": "microsoft/PowerToys",
       "ref": "main",
       "sourceType": "github",
       "skillPath": "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-extension-settings/SKILL.md",
       "computedHash": "3b1218e3752556f73790747a49392e49842a44b81e9a05cc55ab9d1d3b3a9f5e"
-    },
-    "binlog-failure-analysis": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
-      "skillPath": "plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md",
-      "computedHash": "2edd46eb36c80caca28eba526402a6c738a6e0aa6887692de82988baa5420c12"
     },
     "context7-cli": {
       "source": "upstash/context7",
