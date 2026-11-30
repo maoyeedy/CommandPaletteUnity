@@ -1,13 +1,6 @@
 {
   "version": 1,
   "skills": {
-    "add-dock-band": {
-      "source": "microsoft/PowerToys",
-      "ref": "main",
-      "sourceType": "github",
-      "skillPath": "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md",
-      "computedHash": "59a9bdc6652617477fb2cf95858533e7331ef547e6a3c6a3b113926cc668a348"
-    },
     "add-extension-settings": {
       "source": "microsoft/PowerToys",
       "ref": "main",
