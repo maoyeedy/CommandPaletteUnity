@@ -52,7 +52,7 @@ and the eight sparse paths live in `scripts/Init-Vendor.ps1` -- add a repo there
 consulting another upstream source. The script then deletes the `*.sln`/`*.slnx`/`*.slnf` files
 under the checkout: code-intelligence tools (csharp-ls, IDEs) load the first solution they find
 under the workspace, and PowerToys' solutions reference projects the sparse checkout never
-materializes, so they would win over `UnityExtension.sln` and answer nothing. Expect
+materializes, so they would win over `UnityExtension.slnx` and answer nothing. Expect
 `git -C vendor/PowerToys status` to show those deletions; `just vendor` restores them before
 touching the ref and prunes them again. To diff the template against unreleased `main` when bumping
 `Microsoft.CommandPalette.Extensions`, fetch `main` ad hoc inside `vendor/PowerToys/`.

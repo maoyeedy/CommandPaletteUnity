@@ -1,7 +1,7 @@
 # Initializes the gitignored vendor/ checkouts agents read as upstream source.
 # Sparse + blobless: only the paths below are materialized; nothing here is a build input.
 # Upstream solution files are pruned after checkout so code-intelligence tools load
-# UnityExtension.sln instead of the first solution they find under the workspace.
+# UnityExtension.slnx instead of the first solution they find under the workspace.
 # PowerToys is pinned to the release matching the locally installed app: Command Palette ships
 # with PowerToys, so that tag is the source the installed host actually runs.
 param([switch]$Update)
@@ -108,7 +108,7 @@ foreach ($repo in $repos) {
 
     # csharp-ls and IDEs load the first solution they find anywhere under the workspace, and
     # upstream solutions reference projects this checkout does not materialize, so PowerToys'
-    # own would win over UnityExtension.sln and answer nothing. Reference source is never
+    # own would win over UnityExtension.slnx and answer nothing. Reference source is never
     # opened as a project, so drop them. Restored at the top of this loop before any update.
     $solutions = @(Get-ChildItem -LiteralPath $dir -Recurse -File -Force |
         Where-Object { $_.Extension -in '.sln', '.slnx', '.slnf' })

@@ -7,7 +7,7 @@ paths:
 
 `vendor/PowerToys/` is reference only, never a build input. Search it with `fd`/`rg` before falling back to `gh api`; every path in the table is materialized locally. Paths are relative to `vendor/PowerToys/src/modules/cmdpal/`.
 
-> `scripts/Init-Vendor.ps1` pins `vendor/PowerToys/` to the PowerToys release tag matching the installed app (the host ships with it), so this source is what the installed Command Palette runs. The checkout is shallow (`--depth 1`): `git log -S` / `git blame` cannot date a feature; use `gh api repos/microsoft/PowerToys/commits?path=<path>`. Compile-time APIs are gated by the pinned NuGet package in `Directory.Packages.props`, not by this source. The script also deletes upstream `*.sln`/`*.slnx`/`*.slnf` under the checkout so code-intelligence tools load `UnityExtension.sln`; the deletions `git status` reports there are expected and `just vendor` re-establishes them.
+> `scripts/Init-Vendor.ps1` pins `vendor/PowerToys/` to the PowerToys release tag matching the installed app (the host ships with it), so this source is what the installed Command Palette runs. The checkout is shallow (`--depth 1`): `git log -S` / `git blame` cannot date a feature; use `gh api repos/microsoft/PowerToys/commits?path=<path>`. Compile-time APIs are gated by the pinned NuGet package in `Directory.Packages.props`, not by this source. The script also deletes upstream `*.sln`/`*.slnx`/`*.slnf` under the checkout so code-intelligence tools load `UnityExtension.slnx`; the deletions `git status` reports there are expected and `just vendor` re-establishes them.
 
 | Path | Read it for |
 |---|---|
