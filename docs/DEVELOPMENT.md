@@ -29,8 +29,8 @@ activates the committed pre-commit and pre-push checks; `just doctor` verifies i
 winget install --exact --id Microsoft.WindowsSDK.10.0.26100 --version 10.0.26100.7705 --source winget
 winget pin add --exact --id Microsoft.WindowsSDK.10.0.26100 --version 10.0.26100.7705
 
-# Build toolchain and shell (the justfile runs its scripts in pwsh); any SDK >= 10 builds, CI uses 10.0.x
-winget install --exact --id Microsoft.DotNet.SDK.10 --source winget
+# Build toolchain and shell (the justfile runs its scripts in pwsh)
+winget install --exact --id Microsoft.DotNet.SDK.11 --source winget
 winget install --exact --id Microsoft.PowerShell --source winget
 winget install --exact --id Git.Git --source winget
 

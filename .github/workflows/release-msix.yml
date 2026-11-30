@@ -27,7 +27,7 @@ jobs:
       PROJECT_PATH: UnityExtension\UnityExtension.csproj
       # Absolute: MSBuild resolves a relative AppxPackageDir against the project folder, not the repo root.
       PACKAGE_DIR: ${{ github.workspace }}\UnityExtension\BundleArtifacts
-      DOTNET_VERSION: 10.0.x
+      DOTNET_VERSION: 11.0.x
 
     steps:
       - name: Checkout
