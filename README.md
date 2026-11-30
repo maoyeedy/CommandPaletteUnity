@@ -13,27 +13,11 @@ Command Palette extension for opening Unity Hub recent projects.[^1]
 
 > Unity Hub not required in background - extension launches editor directly.
 
-### Recommended: Microsoft Store
+### Microsoft Store
 
 Get it from the [Microsoft Store](https://apps.microsoft.com/store/detail/app/9NVSJZ72LTZ3).
 
-### Via GitHub Releases
-
-1. Remove any existing package:
-   ```powershell
-   Get-AppxPackage *CommandPalette-Unity* | Remove-AppxPackage
-   ```
-2. Download `Maoyeedy-MSIX-LocalDev.cer` and the `.msixbundle` from
-   [Releases](https://github.com/maoyeedy/CommandPaletteUnity/releases).
-3. Trust the release certificate. Installation fails without it, and importing needs an elevated
-   PowerShell:
-   ```powershell
-   Import-Certificate -FilePath .\Maoyeedy-MSIX-LocalDev.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-   ```
-4. Install the bundle:
-   ```powershell
-   Add-AppxPackage -Path .\UnityExtension_<version>_x64_arm64.msixbundle -ForceApplicationShutdown
-   ```
+Tagged builds are also archived on [Releases](https://github.com/maoyeedy/CommandPaletteUnity/releases) as an internal snapshot; they are not a supported install path.
 
 ## Contributing and development
 
