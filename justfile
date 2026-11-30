@@ -1,6 +1,6 @@
 # Run `just` to list recipes. Docs: docs/DEVELOPMENT.md, docs/TROUBLESHOOTING.md.
 
-set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
+set shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 proj := "UnityExtension/UnityExtension.csproj"
 
@@ -90,7 +90,7 @@ vendor:
     pwsh -NoLogo -NoProfile -File ./scripts/Init-Vendor.ps1
     exit $LASTEXITCODE
 
-# Refresh the vendor/ checkouts to the latest upstream default branch
+# Refresh the vendor/ checkout at the release matching local PowerToys (or main if not installed)
 [group('setup')]
 vendor-update:
     pwsh -NoLogo -NoProfile -File ./scripts/Init-Vendor.ps1 -Update

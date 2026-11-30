@@ -1,7 +1,12 @@
 # Roadmap
 
-No open roadmap items remain for 1.0. Scope and current behavior live in [PRODUCT.md](PRODUCT.md);
+No open roadmap items remain for 1.1. Scope and current behavior live in [PRODUCT.md](PRODUCT.md);
 dropped ideas are recorded in [Rejected](PRODUCT.md#rejected).
+
+## Shipped in 1.1
+
+- Settings "Add projects to Unity Hub": Explorer multi-folder picker or depth-limited recursive
+  folder scan, inline checkbox review, then `INSERT OR IGNORE` into `hub.db` (Unity Hub v4 only).
 
 ## Shipped in 1.0
 
