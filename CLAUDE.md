@@ -39,17 +39,17 @@ Use the `justfile`; `just` lists recipes.
 
 Unpinned (track default branch); confirm API details against the installed package.
 
-| Library (repo pin) | ID |
+| Library | ID |
 |---|---|
-| Microsoft.CommandPalette.Extensions (0.9.260303001) | `/websites/learn_microsoft_en-us_windows_powertoys`, source `/microsoft/powertoys` |
-| Microsoft.WindowsAppSDK (2.2.0) | `/microsoft/windowsappsdk` |
+| Microsoft.CommandPalette.Extensions | `/websites/learn_microsoft_en-us_windows_powertoys`, source `/microsoft/powertoys` |
+| Microsoft.WindowsAppSDK | `/microsoft/windowsappsdk` |
 | WinUI 3 | `/microsoft/microsoft-ui-xaml` |
-| Microsoft.Windows.CsWinRT (2.2.0) | `/microsoft/cswinrt` |
-| Microsoft.Windows.CsWin32 (0.3.275) | `/microsoft/cswin32` |
-| Microsoft.Data.Sqlite (11.0.0) | `/dotnet/docs` (docs/standard/data/sqlite) |
-| Shmuelie.WinRTServer (2.2.1) | none; read its GitHub README |
-| xUnit (2.9.3) | `/websites/xunit_net`; not `/xunit/xunit/v3_3_0_1` (v3) |
-| CSharpier (1.4.0) | `/belav/csharpier` |
+| Microsoft.Windows.CsWinRT | `/microsoft/cswinrt` |
+| Microsoft.Windows.CsWin32 | `/microsoft/cswin32` |
+| Microsoft.Data.Sqlite | `/dotnet/docs` (docs/standard/data/sqlite) |
+| Shmuelie.WinRTServer | none; read its GitHub README |
+| xUnit | `/websites/xunit_net`; not `/xunit/xunit/v3_3_0_1` (v3) |
+| CSharpier | `/belav/csharpier` |
 | MSIX / AppxManifest | `/microsoftdocs/msix-docs` |
 | .NET 10 / dotnet CLI | `/dotnet/docs` |
 
