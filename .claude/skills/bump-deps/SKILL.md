@@ -1,7 +1,7 @@
 ---
 name: bump-deps
 description: >-
-  Update third-party dependencies of the Unity Command Palette extension: NuGet packages in Directory.Packages.props, dotnet local tools in dotnet-tools.json, the actionlint/gitleaks pins in .githooks/pins.ps1, and Windows SDK targets. Use for dependency, package, tool or hook upgrades. Not for the app's own version number (use release).
+  Update third-party dependencies of the Unity Command Palette extension: NuGet packages in Directory.Packages.props, dotnet local tools in dotnet-tools.json, the actionlint/gitleaks pins in .githooks/pins.ps1, and Windows SDK targets. Use for dependency, package, tool or hook upgrades. Not for the app's own version number (see "Version bump" in docs/PUBLISHING.md).
 ---
 
 # Bump dependencies
