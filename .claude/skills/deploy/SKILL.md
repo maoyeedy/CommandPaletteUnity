@@ -1,7 +1,12 @@
 ---
 name: deploy
 description: >-
-  Build the Unity Command Palette extension and install it into Command Palette so local changes show up, either as a fast debug registration or a signed release MSIX bundle. Use when the user wants to deploy, reinstall, sideload or test the extension in Command Palette, or when the extension is not reflecting recent edits.
+  Build the Unity extension for Command Palette and get local changes into the live app, either as a
+  fast debug registration (`just register`) or as a signed release MSIX bundle installed and
+  verified. Use to deploy, register, reinstall, sideload or reload the extension; to confirm an edit
+  actually reached Command Palette; when the extension entry is missing, stale or listed twice; when
+  a build fails because the running extension locks bin/ or obj/; and for Add-AppxPackage, Developer
+  Mode, certificate or publisher-identity install errors.
 ---
 
 # Deploy
