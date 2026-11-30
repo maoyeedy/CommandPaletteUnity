@@ -51,7 +51,7 @@ Unpinned (track default branch); confirm API details against the installed packa
 | xUnit | `/websites/xunit_net`; not `/xunit/xunit/v3_3_0_1` (v3) |
 | CSharpier | `/belav/csharpier` |
 | MSIX / AppxManifest | `/microsoftdocs/msix-docs` |
-| .NET 10 / dotnet CLI | `/dotnet/docs` |
+| .NET SDK / dotnet CLI | `/dotnet/docs` |
 
 ## Upstream source
 

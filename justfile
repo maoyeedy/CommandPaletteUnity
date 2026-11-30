@@ -107,7 +107,7 @@ doctor:
         else { "MISSING  $name -> $fix"; $script:missing++ }
     }
     function Has($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
-    Check '.NET SDK 10 or newer' ((Has dotnet) -and (dotnet --list-sdks | Where-Object { [int]($_ -split '[.]')[0] -ge 10 })) 'winget install Microsoft.DotNet.SDK.10'
+    Check '.NET SDK 11 or newer' ((Has dotnet) -and (dotnet --list-sdks | Where-Object { [int]($_ -split '[.]')[0] -ge 11 })) 'winget install Microsoft.DotNet.SDK.11'
     Check 'dotnet local tools' ((Has dotnet) -and ((dotnet tool restore *> $null) -or $LASTEXITCODE -eq 0)) 'dotnet tool restore'
     $pinsText = Get-Content .githooks/pins.ps1 -Raw
     $actionlintPin = [regex]::Match($pinsText, "ActionlintVersion\s*=\s*'([^']+)'").Groups[1].Value

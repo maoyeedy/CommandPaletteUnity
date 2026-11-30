@@ -67,7 +67,7 @@ public static class ProjectParser
         JsonElement projectsRoot;
         try
         {
-            projectsRoot = JsonDocument.Parse(jsonContent).RootElement;
+            projectsRoot = JsonElement.Parse(jsonContent);
         }
         catch (JsonException)
         {
