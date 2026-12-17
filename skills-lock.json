@@ -21,29 +21,11 @@
       "skillPath": "plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md",
       "computedHash": "2edd46eb36c80caca28eba526402a6c738a6e0aa6887692de82988baa5420c12"
     },
-    "context7-cli": {
-      "source": "upstash/context7",
-      "sourceType": "github",
-      "skillPath": "skills/context7-cli/SKILL.md",
-      "computedHash": "93a9bd051b94a55b0e69054ab30bdc4343102872f69158bf8334fde578e7cf99"
-    },
     "dotnet-aot-compat": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md",
       "computedHash": "71e462a0382d3d07a858d466e8465a2faa62dc2bf7526e7b9928db13b9961602"
-    },
-    "microsoft-code-reference": {
-      "source": "MicrosoftDocs/mcp",
-      "sourceType": "github",
-      "skillPath": "skills/microsoft-code-reference/SKILL.md",
-      "computedHash": "b8f19fa71bfbb9b6c6e586c9135fbc4baa4df4aa3e2da2398d7db4add6fde1c3"
-    },
-    "microsoft-docs": {
-      "source": "MicrosoftDocs/mcp",
-      "sourceType": "github",
-      "skillPath": "skills/microsoft-docs/SKILL.md",
-      "computedHash": "0acd8d2629937e021d605fd1426e641295909e13bab47cad1153793f5564e85e"
     },
     "msstore-cli": {
       "source": "github/awesome-copilot",
