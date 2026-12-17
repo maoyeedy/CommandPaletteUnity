@@ -22,7 +22,7 @@ Apply capped bumps one package at a time with the built-in `dotnet package updat
 
 Package notes:
 
-- `Microsoft.CommandPalette.Extensions` is date-versioned; bump only to a version PowerToys uses. After a bump, look up API changes (Learn MCP `microsoft_docs_search`, Context7, PowerToys release notes), build, and re-check the `sealed partial` classes (`InvokableCommand`, `ListPage`, `IExtension` host), `CommandResult` usage and the CLSID link to `Package.appxmanifest`.
+- `Microsoft.CommandPalette.Extensions` is date-versioned; bump only to a version PowerToys uses. After a bump, look up API changes (learn.microsoft.com, Context7, PowerToys release notes), build, and re-check the `sealed partial` classes (`InvokableCommand`, `ListPage`, `IExtension` host), `CommandResult` usage and the CLSID link to `Package.appxmanifest`.
 - `Microsoft.WindowsAppSDK` and `Microsoft.Windows.CsWinRT` must stay mutually compatible or AOT/trim can break.
 - `Microsoft.Windows.SDK.BuildTools` moving to a new SDK base (e.g. `10.0.26100.x` to `10.0.27000.x`) also requires step 4.
 - `Shmuelie.WinRTServer`: do not bump a major without testing in PowerToys.

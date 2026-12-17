@@ -15,10 +15,8 @@
       "Bash(pwsh -NoLogo -NoProfile -File .githooks/*)",
       "Bash(git config core.hooksPath *)",
       "Bash(bunx skills list *)",
-      "Bash(bunx @microsoft/learn-cli *)",
       "Bash(ctx7 *)",
-      "Bash(claude mcp list)",
-      "Bash(npx @microsoft/learn-cli *)"
+      "Bash(claude mcp list)"
     ]
   },
   "enabledPlugins": {

@@ -126,7 +126,6 @@ doctor:
     Check 'gh (just pins, releases)' (Has gh) 'winget install GitHub.cli' -Optional
     Check 'winapp (dev registration, UI inspect)' (Has winapp) 'winget install Microsoft.WinAppCli' -Optional
     Check 'msstore (Store submissions)' (Has msstore) 'winget install "Microsoft Store Developer CLI"' -Optional
-    Check 'ctx7 (library docs)' (Has ctx7) 'bun i -g ctx7' -Optional
     Check 'Unity Hub projects-v1.json' (Test-Path "$env:APPDATA\UnityHub\projects-v1.json") 'install Unity Hub and add a project' -Optional
     if ($missing) { "$missing required item(s) missing"; exit 1 }
 
