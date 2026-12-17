@@ -40,7 +40,9 @@ jobs:
           (contains(format(',{0},', steps.meta.outputs.dependency-names), ',Microsoft.Data.Sqlite,') ||
           contains(format(',{0},', steps.meta.outputs.dependency-names), ',xunit,') ||
           contains(format(',{0},', steps.meta.outputs.dependency-names), ',xunit.runner.visualstudio,') ||
-          contains(format(',{0},', steps.meta.outputs.dependency-names), ',Microsoft.NET.Test.Sdk,'))))
+          contains(format(',{0},', steps.meta.outputs.dependency-names), ',Microsoft.NET.Test.Sdk,') ||
+          contains(format(',{0},', steps.meta.outputs.dependency-names), ',csharpier,') ||
+          contains(format(',{0},', steps.meta.outputs.dependency-names), ',dotnet-outdated-tool,'))))
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
