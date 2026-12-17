@@ -1,0 +1,30 @@
+name: Owner auto-merge
+
+# Arms GitHub auto-merge on the owner's own PRs. The master-ci ruleset requires
+# build-test, bundle-build and validate-version, so GitHub holds the merge until CI is green.
+# External PRs are never armed here; Dependabot has its own allow-listed workflow.
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  automerge:
+    if: >-
+      github.event.pull_request.user.login == 'maoyeedy' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
