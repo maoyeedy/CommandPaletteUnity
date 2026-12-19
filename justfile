@@ -79,6 +79,27 @@ pins:
     ./.github/scripts/CheckPins.ps1
     exit $LASTEXITCODE
 
+# List local branches not merged to master; flag local-only ones (no remote, no PR) as at-risk
+[group('check')]
+[script('pwsh', '-NoLogo', '-NoProfile')]
+branches:
+    $ErrorActionPreference = 'Stop'
+    git fetch --prune origin 2>$null
+    $stale = @()
+    foreach ($branch in @(git for-each-ref --format='%(refname:short)' refs/heads | Where-Object { $_ -ne 'master' })) {
+        $unmerged = @(git log --oneline origin/master.."$branch" 2>$null).Count
+        if ($unmerged -eq 0) { continue }
+        $hasRemote = [bool](git ls-remote --heads origin "$branch" 2>$null)
+        $hasPR = [bool](gh pr list --head "$branch" --state open --json number 2>$null | ConvertFrom-Json | Where-Object { $_ })
+        $risk = if (-not $hasRemote -and -not $hasPR) { 'AT RISK (local-only)' } elseif (-not $hasPR) { 'no open PR' } else { 'PR open' }
+        $stale += [pscustomobject]@{ Branch = $branch; Commits = $unmerged; Remote = $hasRemote; Risk = $risk }
+    }
+    if ($stale.Count -eq 0) { 'ok: no unmerged local branches'; exit 0 }
+    $stale | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
+    $atRisk = @($stale | Where-Object { $_.Risk -like 'AT RISK*' }).Count
+    if ($atRisk -gt 0) { "FAIL: $atRisk local-only branch(es) at risk of being lost; push or delete them"; exit 1 }
+    "ok: $($stale.Count) unmerged branch(es), all pushed"
+
 # Point git at the committed hooks in .githooks/ (once per clone)
 [group('setup')]
 hooks:
