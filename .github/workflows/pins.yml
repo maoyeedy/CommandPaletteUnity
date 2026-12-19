@@ -1,7 +1,7 @@
 name: PowerToys pins
 
 # PRs: fail if a runtime-shared package is newer than the latest PowerToys release.
-# Weekly: also fail when PowerToys moved ahead, as a reminder to run bump-deps.
+# Weekly: also fail when PowerToys moved ahead; follow docs/DEPENDENCIES.md.
 
 on:
   pull_request:
