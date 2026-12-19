@@ -11,8 +11,8 @@ Set-Location $root
 
 $allFiles = @($args) -contains '--all-files' -or @($args) -contains '-AllFiles'
 $latin1 = [System.Text.Encoding]::Latin1
-# Vendored skills and rules stay byte-for-byte as installed (hashes in skills-lock.json).
-$vendored = '^\.claude/(skills/(add-dock-band|add-extension-settings|msstore-cli)|rules)/'
+# Installed skills and rules stay byte-for-byte as installed (hashes in skills-lock.json).
+$vendored = '^\.claude/(skills|rules)/'
 $failed = $false
 
 function Get-Files {
@@ -47,35 +47,50 @@ function Report([string]$hook, [string]$message) {
 
 $files = Get-Files
 
-# --- Fixers: trailing whitespace, final newline ------------------------------------------
+# --- Per-file checks: fixers, merge conflict, JSON, XML -----------------------------------
+# Only the fixers skip vendored files; the rest cover every text file.
 foreach ($f in $files) {
-    if ($f -match $vendored) { continue }
     if (-not (Test-Tracked $f)) { continue }
     if (-not (Test-Text $f)) { continue }
 
-    $t = Read-Raw $f
-    $t2 = [regex]::Replace($t, '[ \t]+(?=\r?\n|\z)', '')
-    if ($t2 -ne $t) {
-        Write-Raw $f $t2
-        $t = $t2
-        Report 'trailing-whitespace' "fixed $f (not staged)"
-    }
-    if ($t.Length -gt 0) {
-        $nl = if ($t.Contains("`r`n")) { "`r`n" } else { "`n" }
-        $t3 = $t.TrimEnd([char[]]@("`r", "`n")) + $nl
-        if ($t3 -ne $t) {
-            Write-Raw $f $t3
-            Report 'end-of-file' "fixed $f (not staged)"
+    if ($f -notmatch $vendored) {
+        $t = Read-Raw $f
+        $t2 = [regex]::Replace($t, '[ \t]+(?=\r?\n|\z)', '')
+        if ($t2 -ne $t) {
+            Write-Raw $f $t2
+            $t = $t2
+            Report 'trailing-whitespace' "fixed $f (not staged)"
+        }
+        if ($t.Length -gt 0) {
+            $nl = if ($t.Contains("`r`n")) { "`r`n" } else { "`n" }
+            $t3 = $t.TrimEnd([char[]]@("`r", "`n")) + $nl
+            if ($t3 -ne $t) {
+                Write-Raw $f $t3
+                Report 'end-of-file' "fixed $f (not staged)"
+            }
         }
     }
-}
 
-# --- check-merge-conflict ----------------------------------------------------------------
-foreach ($f in $files) {
-    if (-not (Test-Tracked $f)) { continue }
-    if (-not (Test-Text $f)) { continue }
     if ((Read-Raw $f) -match '(?m)^(<<<<<<< |=======\r?$|>>>>>>> )') {
         Report 'check-merge-conflict' "$f contains a merge conflict marker"
+    }
+
+    if ($f -match '\.json$') {
+        try {
+            $text = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($f)).TrimStart([char]0xFEFF)
+            [System.Text.Json.JsonDocument]::Parse($text) | Out-Null
+        } catch {
+            Report 'check-json' "$f`: $($_.Exception.Message)"
+        }
+    }
+
+    if ($f -match '\.(xml|csproj|props|targets|appxmanifest)$') {
+        $doc = New-Object System.Xml.XmlDocument
+        try {
+            $doc.Load((Resolve-Path -LiteralPath $f).Path)
+        } catch {
+            Report 'check-xml' "$f`: $($_.Exception.Message)"
+        }
     }
 }
 
@@ -85,30 +100,6 @@ $caseFiles = @(@(git ls-files) + $files | Select-Object -Unique)
 $caseGroups = @($caseFiles | Group-Object { $_.ToLowerInvariant() } | Where-Object { $_.Count -gt 1 })
 foreach ($g in $caseGroups) {
     Report 'check-case-conflict' "case-insensitive collision: $($g.Group -join ', ')"
-}
-
-# --- check-json --------------------------------------------------------------------------
-foreach ($f in $files) {
-    if ($f -notmatch '\.json$') { continue }
-    if (-not (Test-Tracked $f)) { continue }
-    try {
-        $text = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($f)).TrimStart([char]0xFEFF)
-        [System.Text.Json.JsonDocument]::Parse($text) | Out-Null
-    } catch {
-        Report 'check-json' "$f`: $($_.Exception.Message)"
-    }
-}
-
-# --- check-xml ---------------------------------------------------------------------------
-foreach ($f in $files) {
-    if ($f -notmatch '\.(xml|csproj|props|targets|appxmanifest)$') { continue }
-    if (-not (Test-Tracked $f)) { continue }
-    $doc = New-Object System.Xml.XmlDocument
-    try {
-        $doc.Load((Resolve-Path -LiteralPath $f).Path)
-    } catch {
-        Report 'check-xml' "$f`: $($_.Exception.Message)"
-    }
 }
 
 # --- actionlint (pinned $ActionlintVersion) ----------------------------------------------

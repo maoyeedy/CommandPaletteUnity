@@ -49,8 +49,18 @@ local checkout in `vendor/PowerToys/` (gitignored), not through `gh api`. `just 
 once; `just vendor-update` re-fetches it at the PowerToys release matching the installed app (the
 host ships with PowerToys), so the source shows what Command Palette actually runs. The repo URL
 and the eight sparse paths live in `scripts/Init-Vendor.ps1` -- add a repo there when agents start
-consulting another upstream source. To diff the template against unreleased `main` when bumping
-`Microsoft.CommandPalette.Extensions`, fetch `main` ad hoc inside `vendor/PowerToys/`.
+consulting another upstream source. The script then deletes the `*.sln`/`*.slnx`/`*.slnf` files
+under the checkout: code-intelligence tools (csharp-ls, IDEs) load the first solution they find
+under the workspace, and PowerToys' solutions reference projects the sparse checkout never
+materializes, so they would win over `UnityExtension.slnx` and answer nothing. Expect
+`git -C vendor/PowerToys status` to show those deletions; `just vendor` restores them before
+touching the ref and prunes them again. It also clears ignored build output (`obj/`, `bin/`) that
+anyone building inside that checkout leaves behind, since it carries stale `project.assets.json`
+and generated `.editorconfig` files. Never check another ref out inside that clone: it restores the
+pruned files and code intelligence goes back to the wrong solution. To diff the template against
+unreleased `main` when bumping `Microsoft.CommandPalette.Extensions`, read it without checking it
+out -- `git -C vendor/PowerToys fetch --depth 1 origin main`, then
+`git -C vendor/PowerToys show FETCH_HEAD:<path>`.
 The CmdPal gallery fork (`maoyeedy/CmdPal-Extensions`) is not cloned locally; clone it on demand
 only when gallery metadata changes (see [PUBLISHING.md](PUBLISHING.md#cmdpal-gallery)).
 

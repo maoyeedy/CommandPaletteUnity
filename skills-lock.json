@@ -1,25 +1,12 @@
 {
   "version": 1,
   "skills": {
-    "add-dock-band": {
-      "source": "microsoft/PowerToys",
-      "ref": "main",
-      "sourceType": "github",
-      "skillPath": "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md",
-      "computedHash": "59a9bdc6652617477fb2cf95858533e7331ef547e6a3c6a3b113926cc668a348"
-    },
     "add-extension-settings": {
       "source": "microsoft/PowerToys",
       "ref": "main",
       "sourceType": "github",
       "skillPath": "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-extension-settings/SKILL.md",
       "computedHash": "3b1218e3752556f73790747a49392e49842a44b81e9a05cc55ab9d1d3b3a9f5e"
-    },
-    "binlog-failure-analysis": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
-      "skillPath": "plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md",
-      "computedHash": "2edd46eb36c80caca28eba526402a6c738a6e0aa6887692de82988baa5420c12"
     },
     "dotnet-aot-compat": {
       "source": "dotnet/skills",
@@ -50,6 +37,48 @@
       "sourceType": "github",
       "skillPath": "plugins/winapp/skills/winapp-ui-automation/SKILL.md",
       "computedHash": "3e25d306c79afbe3b2f7f2c8183a237de3f80d86e8c52e760e901e7a7e076721"
+    },
+    "code-testing": {
+      "source": "dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-test/skills/code-testing/SKILL.md",
+      "computedHash": "81d5ca3112a3c549c88d7d30cb914ab8a3d5f6cf3b9470f1a5b061eb3510ff5f"
+    },
+    "msbuild": {
+      "source": "dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet/skills/msbuild/SKILL.md",
+      "computedHash": "a52a3e2e83f1afe3114e731fc72011fecbc89ba7748f5c6080b909094973d806"
+    },
+    "msbuild-antipatterns": {
+      "source": "dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md",
+      "computedHash": "5224b7292c887bb51e5ef48fdec0d4db985d92bdd30a13700e6c66c19c7ec9ff"
+    },
+    "run-tests": {
+      "source": "dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-test/skills/run-tests/SKILL.md",
+      "computedHash": "ae1fc27bdc724c82e84871ed3dbbd2a08491a6898b1024fb67f6b463067ec058"
+    },
+    "test-anti-patterns": {
+      "source": "dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-test/skills/test-anti-patterns/SKILL.md",
+      "computedHash": "5991eef6aa53253ec6fad3011438ce4f99cd94eaf26e6c5a24ebcd9ac45ceba1"
+    },
+    "test-gap-analysis": {
+      "source": "dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-test/skills/test-gap-analysis/SKILL.md",
+      "computedHash": "dfcc2aaf2b9268d8661c814bd4fc16175465ce77b967db6c2d4987bd2dfd61af"
     }
   }
 }
