@@ -7,7 +7,7 @@ Command Palette extension: lists Unity Hub projects (`%APPDATA%\UnityHub\hub.db`
 Priorities: runs reliably, then easy to develop and maintain. Package size and dependency count are not concerns: prefer a maintained library over hand-written interop.
 
 Read before acting: `docs/PRODUCT.md` (scope, UX), `docs/ROADMAP.md` (roadmap), `docs/DEPENDENCIES.md` (dependency, package, local-tool and hook-pin upgrades), `docs/TROUBLESHOOTING.md` (errors, known warnings).
-Read only when the topic comes up: `docs/DEVELOPMENT.md` (setup, dev loop, doc map), `docs/PUBLISHING.md` (packaging, signing, Store).
+Read only when the topic comes up: `docs/DEVELOPMENT.md` (setup, dev loop, doc map), `docs/PUBLISHING.md` (packaging, signing, Store), `docs/ctx7.md` (Context7 library IDs).
 
 ## Commands
 
@@ -43,26 +43,8 @@ Use the `justfile`; `just` lists recipes.
 These are required outcomes for maintenance changes, not claims that current scripts enforce them; open gaps are tracked in `docs/ROADMAP.md`.
 
 - Keep locked/upstream skills and mirrored instruction files byte-for-byte; do not reformat or ASCII-normalize them. Locally authored skills remain editable.
-- The removed Context7 CLI and Microsoft Learn CLI skills stay removed unless explicitly requested; the Context7 IDs below are documentation lookup data, not a skill requirement.
+- The removed Context7 CLI and Microsoft Learn CLI skills stay removed unless explicitly requested; the Context7 IDs in `docs/ctx7.md` are documentation lookup data, not a skill requirement.
 - `skills-lock.json` `computedHash` is the installed skills CLI's whole-folder hash, not only `SKILL.md`. After skill edits, explicitly verify folder hashes and canonical `.agents/skills` state in the main checkout; worktrees can lack ignored `.agents` state and report misleading results.
 - Skill additions, removals and renames update `skills-lock.json`, hook exemptions, and every docs/`.github` reference in the same change; validate strict frontmatter and relative links. A green build alone does not prove lock integrity.
 - When editing hooks, limit fixer exemptions to content intended to remain byte-for-byte and keep JSON/XML validation independent of `Test-Text` so NUL-containing/UTF-16 files are still validated. Prove changes with failing-before/passing-after fixtures.
 - `vendor/PowerToys/` is a separate, parent-ignored Git checkout and reference only, never a build input. When changing vendor restore/cleanup, preserve unrelated tracked edits/deletions in that nested checkout and parse Git paths with NUL-delimited output, including root, nested and space-containing paths; test scripts in disposable repos, never the live checkout. Read `.claude/rules/vendor.md` before vendor work.
-
-## Context7 IDs
-
-Unpinned (track default branch); confirm API details against the installed package.
-
-| Library | ID |
-|---|---|
-| Microsoft.CommandPalette.Extensions | `/websites/learn_microsoft_en-us_windows_powertoys`, source `/microsoft/powertoys` |
-| Microsoft.WindowsAppSDK | `/microsoft/windowsappsdk` |
-| WinUI 3 | `/microsoft/microsoft-ui-xaml` |
-| Microsoft.Windows.CsWinRT | `/microsoft/cswinrt` |
-| Microsoft.Windows.CsWin32 | `/microsoft/cswin32` |
-| Microsoft.Data.Sqlite | `/dotnet/docs` (docs/standard/data/sqlite) |
-| Shmuelie.WinRTServer | none; read its GitHub README |
-| xUnit | `/websites/xunit_net`; not `/xunit/xunit/v3_3_0_1` (v3) |
-| CSharpier | `/belav/csharpier` |
-| MSIX / AppxManifest | `/microsoftdocs/msix-docs` |
-| .NET SDK / dotnet CLI | `/dotnet/docs` |
