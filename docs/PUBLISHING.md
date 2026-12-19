@@ -40,6 +40,18 @@ Add `-p:TrimmerSingleWarn=false` to see every trim/AOT warning before submission
 <AppxPackagePublisher>CN=<GUID></AppxPackagePublisher>
 ```
 
+### Version bump
+
+Given `X.Y.Z`, set all four fields; the tag build fails when they disagree, and `just versions` runs the same check:
+
+| File | Field | Value |
+|------|-------|-------|
+| `UnityExtension/UnityExtension.csproj` | `<Version>` | `X.Y.Z` |
+| same | `<AssemblyVersion>`, `<FileVersion>` | `X.Y.Z.0` |
+| `UnityExtension/Package.appxmanifest` | `Identity Version` | `X.Y.Z.0` |
+
+Then grep tracked files (not `bin/`, `obj/`, `AppPackages/`) for the old version in docs and examples and update what should track the release. Never touch `Identity Name` or `Publisher`.
+
 ## Signing
 
 ### Local dev
@@ -91,7 +103,9 @@ After install, reload Command Palette extensions: run `Start-Process x-cmdpal://
 - CLSID matches across `UnityExtension.cs` + `Package.appxmanifest`
 - cert `Subject` matches manifest `Publisher`
 - x64 / arm64 outputs present in bundle
-- extension loads after install
+- Store logos in `UnityExtension/Assets/` are present at the required sizes
+- "Notes for certification" in Partner Center still state that PowerToys with Command Palette enabled is required
+- extension installs and launches from the MSIX, not only from a `just register` debug deployment
 - debug deployment uses `just register`
 
 ## Distribution
@@ -134,9 +148,11 @@ On a `v*` tag the job downloads the built bundle and runs `msstore publish <bund
 
 Before tagging a release:
 
-1. Bump the version via a PR and merge it, so `master` carries both the new version and the `store-publish` job.
+1. Bump the version via a PR and merge it, so `master` carries both the new version and the `store-publish` job (see "Version bump").
 2. Make sure no draft is open in the Partner Center web UI, and that the new version is higher than the last published one.
-3. Tag `vX.Y.Z` from `master`. The job pauses in the `microsoft-store` environment until a required reviewer approves; rejecting it skips the Store but keeps the GitHub release.
+3. Run the dry run first if `release-msix.yml` or its pinned actions changed since the last release; tags are expensive to redo.
+4. Tag `vX.Y.Z` from `master`, so the tag commit carries the workflow that will run. Check `git remote get-url origin` first, and get explicit approval before pushing the tag: it publishes a public release and, with `STORE_PUBLISH=true`, queues a Store submission. The job pauses in the `microsoft-store` environment until a required reviewer approves; rejecting it skips the Store but keeps the GitHub release.
+5. Before the first tag after any listing, identity or manifest change, confirm the Store logos in `UnityExtension/Assets/` are present at the required sizes, the "Notes for certification" in Partner Center still say PowerToys with Command Palette enabled is required, and the install/run check passed from the MSIX rather than only a debug registration (see "Release checks").
 
 Gotchas:
 
