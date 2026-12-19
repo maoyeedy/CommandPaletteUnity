@@ -21,7 +21,7 @@ Use the `justfile`; `just` lists recipes.
 - Tests cover `ProjectParser`, `ProjectScanner`, `HubDatabase`, `HubDataWatcher`, path shortening, and Hub install URI validation (the WAL test needs `pwsh`); UI and commands need a manual check in Command Palette after `just register`.
 - Commit on a branch, not `master`. Before push or PR, review `git diff master...<branch>`, split unrelated changes, and get explicit approval for the exact branch. Owner same-repo non-draft PRs are armed for squash auto-merge and can merge as soon as strict required checks pass.
 - Land changes through a PR; direct pushes to `master` are rejected. Do not merge, delete refs, or arm auto-merge as part of cleanup without separate approval.
-- Push every branch you create, or delete it before ending the session. Local-only branches are invisible to CI and easily forgotten; run `just branches` to list any that exist. After a PR merges, delete the local branch (`delete_branch_on_merge` already prunes the remote).
+- Push every branch you create, or delete it before ending the session; `just branches` lists local-only ones at risk. After a PR merges, run `just sync` to switch to master, pull, and delete merged branches (local + remote); `delete_branch_on_merge` does not fire for squash auto-merge.
 - Handoffs record base/HEAD, worktree state, preserved refs, checks run and not run, and the next safe step. Never delete unmerged refs before review records an explicit decision for their content.
 
 ## Invariants
