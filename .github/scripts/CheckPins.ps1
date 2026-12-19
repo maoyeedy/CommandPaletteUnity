@@ -26,7 +26,7 @@ foreach ($id in $ids) {
     elseif ($o) {
         $cmp = ([version]($o -replace '-.*')).CompareTo([version]($t -replace '-.*'))
         if ($cmp -gt 0) { $state = 'ABOVE RELEASE'; $bad++ }
-        elseif ($cmp -lt 0) { $state = 'BEHIND (bump-deps)'; if ($Strict) { $bad++ } }
+        elseif ($cmp -lt 0) { $state = 'BEHIND (see docs/DEPENDENCIES.md)'; if ($Strict) { $bad++ } }
     }
     '{0,-40} ours {1,-16} PowerToys {2,-16} {3}' -f $id, $o, $t, $state
 }
