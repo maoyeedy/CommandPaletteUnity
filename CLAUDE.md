@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Solo-developer repo: no human code review, but every merge still goes through the PR and CI gates below.
+Solo-developer repo: no human code review, no mandatory PR gates. Direct push to master is the default.
 
 Command Palette extension: lists Unity Hub projects (`%APPDATA%\UnityHub\hub.db`, Hub 3 fallback `projects-v1.json`) and opens them in the Unity Editor. Out-of-process COM server, MSIX-packaged, trimmed/AOT.
 
@@ -19,9 +19,8 @@ Use the `justfile`; `just` lists recipes.
 - New clone or new PC: `just doctor`.
 - MSB3021/MSB3027 "locked by: Unity Extension for Command Palette" = extension is running: `just register` (replaces `just build`) or compile-check with `just build <other dir>`; never kill it.
 - Tests cover `ProjectParser`, `ProjectScanner`, `HubDatabase`, `HubDataWatcher`, path shortening, and Hub install URI validation (the WAL test needs `pwsh`); UI and commands need a manual check in Command Palette after `just register`.
-- Commit on a branch, not `master`. Before push or PR, review `git diff master...<branch>`, split unrelated changes, and get explicit approval for the exact branch. Owner same-repo non-draft PRs are armed for squash auto-merge and can merge as soon as strict required checks pass.
-- Land changes through a PR; direct pushes to `master` are rejected. Do not merge, delete refs, or arm auto-merge as part of cleanup without separate approval.
-- Push every branch you create, or delete it before ending the session; `just branches` lists local-only ones at risk. After a PR merges, run `just sync` to switch to master, pull, and delete merged branches (local + remote); `delete_branch_on_merge` does not fire for squash auto-merge.
+- Direct push to `master` is allowed; branch + PR is optional for changes that benefit from CI visibility. Release tags (`v*`) are protected against deletion and force-push.
+- Push every branch you create, or delete it before ending the session; `just branches` lists local-only ones at risk. Run `just sync` to clean up merged branches (local + remote).
 - Handoffs record base/HEAD, worktree state, preserved refs, checks run and not run, and the next safe step. Never delete unmerged refs before review records an explicit decision for their content.
 
 ## Invariants
